@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-white antialiased min-h-screen;
+    background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply relative overflow-hidden bg-slate-800/40 backdrop-blur-md border border-white/10 rounded-2xl;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  .glass-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-white/10 to-transparent pointer-events-none;
+  }
+
+  .cyber-badge {
+    @apply px-3 py-1 text-[10px] font-bold uppercase tracking-widest border rounded-full backdrop-blur-sm;
+  }
+
+  .scan-line {
+    @apply absolute w-full h-[2px] z-10;
+    background-color: rgba(190, 242, 100, 0.5);
+    box-shadow: 0 0 10px rgba(190, 242, 100, 0.8);
+    animation: scan 3s linear infinite;
+  }
+
+  @keyframes scan {
+    0% { top: 0; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  .glimmer-skeleton {
+    @apply relative overflow-hidden bg-slate-800/50 rounded;
+  }
+
+  .glimmer-skeleton::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.05),
+      transparent
+    );
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes shimmer {
+    100% { transform: translateX(100%); }
+  }
+}
